@@ -1,0 +1,47 @@
+RAGDOLL LABOR - Webseite auf GitHub Pages (kostenlos, ohne Netlify)
+=====================================================================
+In diesem Ordner liegt alles, was auf die Seite muss:
+
+  index.html     das Spiel (v2.25)
+  android.html   die Android-Seite (Trailer, Screenshots, Alter, Download)
+  media/         Bilder + Trailer-Video fuer die Android-Seite
+  (RagdollLab.apk  kommt von dir, siehe Schritt 4)
+
+SCHRITT 1 - Repository anlegen
+  github.com -> oben rechts "+" -> "New repository"
+  Name z.B. ragdoll-lab, "Public" waehlen -> "Create repository".
+
+SCHRITT 2 - Dateien hochladen
+  Im neuen Repository: "uploading an existing file" (oder Add file -> Upload files).
+  Den INHALT dieses Ordners hineinziehen: index.html, android.html und den Ordner media.
+  Unten "Commit changes".
+  (Der Browser-Upload erlaubt bis 25 MB pro Datei - alle Dateien hier sind kleiner.)
+
+SCHRITT 3 - Seite einschalten
+  Repository -> Settings -> Pages -> "Deploy from a branch" -> Branch "main", Ordner "/ (root)" -> Save.
+  Nach 1-2 Minuten steht oben die Adresse:  https://DEINNAME.github.io/ragdoll-lab/
+  Das Spiel ist dort sofort spielbar. Die Android-Seite liegt unter .../android.html
+
+SCHRITT 4 - APK bauen und hochladen (am PC)
+  a) Android Studio oeffnen -> das Projekt RagdollLab (aus RagdollLab-Android-Projekt.zip) oeffnen.
+  b) Menue "Build" -> "Build Bundle(s) / APK(s)" -> "Build APK(s)".
+  c) Die fertige Datei heisst app-debug.apk (Android Studio zeigt "locate").
+     Umbenennen in:  RagdollLab.apk
+  d) Im Repository: Add file -> Upload files -> RagdollLab.apk in den Hauptordner (neben index.html).
+  Danach funktioniert die Taste "RagdollLab.apk herunterladen" auf der Android-Seite.
+  (Alternative ohne Android Studio: das Projekt enthaelt .github/workflows/apk.yml - GitHub baut die APK dann selbst,
+   siehe LIESMICH.txt im Projekt.)
+
+SO FUNKTIONIERT DIE TASTE IM SPIEL
+  Startmenue -> "Download":
+   - iPad/iPhone: Bilder-Anleitung (Teilen -> Zum Home-Bildschirm -> Hinzufuegen)
+   - Android: oeffnet android.html (liegt neben dem Spiel, darum muessen beide im selben Ordner liegen)
+   - PC: speichert die Spiel-Datei als RagdollLab.html (Doppelklick -> laeuft im Browser)
+  In der Android-App und im Home-Bildschirm-Modus auf dem iPad wird die Taste ausgeblendet.
+
+UPDATES
+  Neue index.html im Repository ersetzen (Add file -> Upload files, gleicher Name). Das Spiel zeigt dann
+  im Spiel die Update-Taste. Die APK muss nur neu gebaut werden, wenn du auch dort die neue Version willst.
+
+ALTER
+  Auf der Android-Seite steht "Empfohlen ab 18" als EIGENE Empfehlung (keine offizielle USK/PEGI-Einstufung).

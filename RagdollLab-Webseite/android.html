@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ragdoll Labor – Download für Android</title>
+<meta name="description" content="Ragdoll Labor: der Physik-Sandkasten mit einer Puppe, die ein eigenes Motor-Gehirn hat. Jetzt für Android herunterladen. Empfohlen ab 18 Jahren.">
+<meta name="theme-color" content="#070b12">
+<!-- (c) 2026 Olli - Ragdoll Lab. Idee: Olli, Code gemeinsam mit Claude (Anthropic). Credits nicht entfernen. -->
+<link rel="icon" href="media/icon.png">
+<style>
+:root{--bg:#070b12;--bg2:#0d1420;--card:#111a29;--line:rgba(255,255,255,.1);--txt:#eef3fb;--dim:#9fb0c6;--acc:#ffc928;--acc2:#ff9d1f;--red:#ff4d5e;--grn:#35e0a1;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 32px);margin:0 auto}
+.bar{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,11,18,.72);border-bottom:1px solid var(--line);transition:transform .35s}
+.bar .lg{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.03em;text-decoration:none;text-transform:uppercase;font-size:15px}
+.bar .lg img{width:30px;height:30px;border-radius:8px}
+.bar .lg b{color:var(--acc)}
+.bar .sp{flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--dim);font:700 12px system-ui;padding:6px 11px;cursor:pointer}
+.lang button.on{background:var(--acc);color:#241a00}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;font:800 17px system-ui;letter-spacing:.02em;padding:15px 26px;min-height:54px;cursor:pointer;text-decoration:none;position:relative;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn.p{background:linear-gradient(180deg,#ffd84d,#ffb200);color:#201600;box-shadow:0 10px 34px rgba(255,184,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 42px rgba(255,184,0,.5)}
+.btn.g{background:rgba(255,255,255,.08);color:var(--txt);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.btn.g:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn.s{min-height:40px;padding:8px 16px;font-size:14px;border-radius:11px}
+.btn svg{width:22px;height:22px;flex:none}
+.pulse:after{content:"";position:absolute;inset:-4px;border-radius:18px;border:2px solid rgba(255,210,74,.7);animation:ring 2.4s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.1,1.25)}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:96px 0 56px;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:-10%;z-index:-3;background:radial-gradient(60% 50% at 78% 30%,rgba(255,201,40,.22),transparent 70%),radial-gradient(50% 50% at 12% 80%,rgba(255,77,94,.2),transparent 70%),radial-gradient(70% 60% at 50% 0%,rgba(60,110,255,.18),transparent 70%);animation:bgm 16s ease-in-out infinite alternate}
+@keyframes bgm{to{transform:translate3d(-3%,2%,0) scale(1.08)}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.9}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kick{font:800 12px system-ui;letter-spacing:.34em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+h1{font-size:clamp(46px,9vw,112px);line-height:.88;font-weight:900;letter-spacing:-.025em;text-transform:uppercase}
+h1 .l2{display:block;color:var(--acc);position:relative;width:max-content}
+h1 .l2:after{content:"";position:absolute;left:2%;right:-6%;bottom:-.04em;height:.07em;background:var(--red);border-radius:99px;transform:skewX(-24deg) scaleX(0);transform-origin:0 50%;animation:ul 1s .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ul{to{transform:skewX(-24deg) scaleX(1)}}
+h1 span.w{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:up .8s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.lead{margin:26px 0 26px;font-size:clamp(16px,2vw,20px);color:#c7d3e4;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.bd{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:99px;padding:6px 13px;font:700 13px system-ui;color:#d8e2f0}
+.bd.age{border-color:rgba(255,77,94,.6);color:#ffb3bb;background:rgba(255,77,94,.12)}
+.phone{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:16/9.6;border-radius:34px;padding:12px;background:linear-gradient(145deg,#2a3547,#0b1019);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12),0 0 80px rgba(255,201,40,.14);transform:perspective(1200px) rotateY(-9deg) rotateX(3deg);animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:perspective(1200px) rotateY(-5deg) rotateX(1deg) translateY(-12px)}}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#000}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1s,transform 6s linear}
+.phone .scr img.on{opacity:1;transform:scale(1)}
+.phone:before{content:"";position:absolute;right:5px;top:50%;width:4px;height:46px;border-radius:3px;background:#1b2434;transform:translateY(-50%)}
+.scroll{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.4);border-radius:14px}
+.scroll:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;border-radius:3px;background:#fff;transform:translateX(-50%);animation:sc 1.8s infinite}
+@keyframes sc{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
+section{padding:88px 0;position:relative}
+section.alt{background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg))}
+.h2{font-size:clamp(28px,5vw,52px);font-weight:900;letter-spacing:-.02em;line-height:1.05;text-transform:uppercase;margin-bottom:12px}
+.h2 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--dim);max-width:640px;margin-bottom:38px;font-size:17px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.vid{position:relative;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px var(--line);aspect-ratio:16/9}
+.vid video{width:100%;height:100%;object-fit:cover;background:#000}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.45));cursor:pointer;border:0;color:#fff;transition:opacity .3s}
+.vid .play span{width:92px;height:92px;border-radius:50%;background:rgba(255,201,40,.95);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,201,40,.6);animation:pp 2s infinite}
+.vid .play svg{width:40px;height:40px;color:#241a00;margin-left:5px}
+@keyframes pp{70%{box-shadow:0 0 0 26px rgba(255,201,40,0)}100%{box-shadow:0 0 0 0 rgba(255,201,40,0)}}
+.vid.go .play{opacity:0;pointer-events:none}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.fc{background:linear-gradient(160deg,var(--card),#0c1320);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.fc:hover{transform:translateY(-6px);border-color:rgba(255,201,40,.5)}
+.fc:before{content:"";position:absolute;inset:0;background:radial-gradient(180px 120px at var(--mx,80%) var(--my,0%),rgba(255,201,40,.14),transparent);opacity:0;transition:opacity .3s}
+.fc:hover:before{opacity:1}
+.fc i{font-style:normal;font-size:34px;display:block;margin-bottom:10px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.fc h3{font-size:18px;margin-bottom:6px}
+.fc p{color:var(--dim);font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:30px}
+.st{border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;background:rgba(255,255,255,.03)}
+.st b{display:block;font-size:42px;font-weight:900;color:var(--acc);line-height:1}
+.st span{color:var(--dim);font-size:13.5px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal button{border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:16/9;cursor:zoom-in;background:#000;box-shadow:0 0 0 1px var(--line)}
+.gal button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal button:hover img{transform:scale(1.07)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(2,4,8,.94);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb.on{display:flex;animation:fd .25s}
+.lb img{max-height:92vh;border-radius:14px;box-shadow:0 20px 80px #000}
+@keyframes fd{from{opacity:0}}
+.age{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;border:1px solid rgba(255,77,94,.4);background:linear-gradient(135deg,rgba(255,77,94,.12),rgba(255,77,94,.02));border-radius:26px;padding:28px}
+.age .big{width:124px;height:124px;border-radius:26px;background:linear-gradient(145deg,#ff5d6d,#c21f3a);display:grid;place-items:center;font:900 56px system-ui;box-shadow:0 14px 40px rgba(255,77,94,.4);position:relative}
+.age .big small{position:absolute;bottom:12px;font:800 11px system-ui;letter-spacing:.2em}
+.age h3{font-size:24px;margin-bottom:8px}
+.age ul{list-style:none;display:grid;gap:7px;margin-top:10px;color:#d6dfec}
+.age li:before{content:"✓";color:var(--grn);font-weight:900;margin-right:9px}
+.age p.n{color:var(--dim);font-size:13.5px;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.sp2{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px 20px;position:relative;counter-increment:s}
+.sp2:before{content:counter(s);position:absolute;top:-16px;left:18px;width:34px;height:34px;border-radius:11px;background:var(--acc);color:#241a00;font:900 18px/34px system-ui;text-align:center;box-shadow:0 6px 18px rgba(255,201,40,.4)}
+.sp2 h3{margin:6px 0 6px;font-size:17px}.sp2 p{color:var(--dim);font-size:14.5px}
+.note{margin-top:24px;border-left:3px solid var(--acc);padding:12px 16px;background:rgba(255,201,40,.07);border-radius:0 12px 12px 0;color:#e7dcb0;font-size:14.5px}
+.fin{text-align:center;border-radius:30px;padding:64px 22px;background:radial-gradient(70% 90% at 50% 0%,rgba(255,201,40,.2),transparent 70%),linear-gradient(180deg,#101a2b,#0a1019);border:1px solid var(--line);overflow:hidden;position:relative}
+.fin .btn{font-size:20px;padding:18px 36px;min-height:62px;margin-top:22px}
+.miss{display:none;margin-top:16px;color:#ffd9a0;font-size:14px}
+footer{padding:34px 0 50px;color:var(--dim);font-size:13.5px;text-align:center;border-top:1px solid var(--line)}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr}.phone{order:-1;width:min(88%,420px);transform:none;animation:none;margin-bottom:8px}.hero{padding-top:84px}.gal{grid-template-columns:1fr 1fr}.gal button:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/9}.age{grid-template-columns:1fr;text-align:center;justify-items:center}.age li{text-align:left}.bar .btn.s{display:none}section{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <a class="lg" href="#top"><img src="media/icon.png" alt=""><span>Ragdoll <b>Labor</b></span></a>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Sprache"><button data-l="de" class="on">DE</button><button data-l="en">EN</button></div>
+  <a class="btn p s" href="#download" data-i="dl">Download</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="bg"></div><canvas id="fx"></canvas>
+  <div class="wrap grid">
+    <div>
+      <p class="kick" data-i="kick">Physik-Sandkasten</p>
+      <h1><span class="w" style="animation-delay:.05s">Ragdoll</span><span class="l2"><span class="w" style="animation-delay:.25s">Labor</span></span></h1>
+      <p class="lead" data-i="lead">Eine Puppe mit eigenem Motor-Gehirn: Schubs sie, schieß auf sie, schneide sie – oder lass sie einfach fallen. Echte Physik, echtes Chaos, kein Level-Zwang.</p>
+      <div class="cta">
+        <a class="btn p pulse" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dlAnd">Für Android herunterladen</span></a>
+        <a class="btn g" href="#trailer" data-i="trailerBtn">▶ Trailer ansehen</a>
+      </div>
+      <div class="badges">
+        <span class="bd age">🔞 <span data-i="badgeAge">Empfohlen ab 18</span></span>
+        <span class="bd">🆓 <span data-i="badgeFree">Kostenlos</span></span>
+        <span class="bd">🤖 Android 7+</span>
+        <span class="bd">📦 v2.25</span>
+      </div>
+    </div>
+    <div class="phone rv in"><div class="scr" id="slides"></div></div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<section id="trailer" class="alt">
+  <div class="wrap">
+    <h2 class="h2 rv"><span data-i="trH">Der</span> <em data-i="trH2">Trailer</em></h2>
+    <p class="sub rv" data-i="trS">Alles echte Spielszenen – so sieht Ragdoll Labor aus, wenn es läuft.</p>
+    <div class="vid rv" id="vid">
+      <video id="v" preload="metadata" playsinline poster="media/poster.jpg" controls><source src="media/trailer.mp4" type="video/mp4"></video>
+      <button class="play" id="vp" aria-label="Play"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="h2 rv"><span data-i="fH">Was</span> <em data-i="fH2">alles drin steckt</em></h2>
+    <p class="sub rv" data-i="fS">Ein Sandkasten ohne Ziel – du entscheidest, was passiert.</p>
+    <div class="feat" id="feat"></div>
+    <div class="stats">
+      <div class="st rv"><b data-n="30">0</b><span data-i="s1">Karten & Welten</span></div>
+      <div class="st rv" style="--d:.08s"><b data-n="17">0</b><span data-i="s2">Körperteile mit eigener Physik</span></div>
+      <div class="st rv" style="--d:.16s"><b data-n="24">0</b><span data-i="s3">Türchen im Adventskalender</span></div>
+      <div class="st rv" style="--d:.24s"><b data-n="4">0</b><span data-i="s4">Sprachen</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots" class="alt">
+  <div class="wrap">
+    <h2 class="h2 rv"><span data-i="gH">Echte</span> <em data-i="gH2">Screenshots</em></h2>
+    <p class="sub rv" data-i="gS">Direkt aus dem Spiel aufgenommen – nichts nachgemalt.</p>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section id="age">
+  <div class="wrap">
+    <div class="age rv">
+      <div class="big">18<small>+</small></div>
+      <div>
+        <h3 data-i="aH">Empfohlen ab 18 Jahren</h3>
+        <p data-i="aP">Ragdoll Labor zeigt Gewalt und Blut – ausschließlich an einer fiktiven Testpuppe, nie an echten Personen. Gesundheitshinweise stehen in den Einstellungen des Spiels.</p>
+        <ul><li data-i="a1">Gewalt und Blut an einer Puppe (Sandkasten-Simulation)</li><li data-i="a2">Keine Handlung, keine echten Personen</li><li data-i="a3">Münzen (KP) verdient man im Spiel – dafür muss kein echtes Geld ausgegeben werden</li></ul>
+        <p class="n" data-i="aN">Das ist unsere eigene Altersempfehlung, keine offizielle USK-/PEGI-Einstufung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="alt">
+  <div class="wrap">
+    <h2 class="h2 rv"><span data-i="iH">So</span> <em data-i="iH2">installierst du es</em></h2>
+    <p class="sub rv" data-i="iS">Die App kommt als APK-Datei direkt von hier, nicht aus dem Play Store. Das dauert eine Minute.</p>
+    <div class="steps">
+      <div class="sp2 rv"><h3 data-i="i1h">Herunterladen</h3><p data-i="i1p">Unten auf „Download“ tippen. Die Datei RagdollLab.apk landet in deinen Downloads.</p></div>
+      <div class="sp2 rv" style="--d:.08s"><h3 data-i="i2h">Datei öffnen</h3><p data-i="i2p">Die Datei antippen. Android fragt, ob dein Browser Apps installieren darf – „Zulassen“ wählen.</p></div>
+      <div class="sp2 rv" style="--d:.16s"><h3 data-i="i3h">Installieren</h3><p data-i="i3p">Auf „Installieren“ tippen. Falls Play Protect warnt: „Trotzdem installieren“ (die App ist nicht im Store).</p></div>
+      <div class="sp2 rv" style="--d:.24s"><h3 data-i="i4h">Spielen</h3><p data-i="i4p">„Ragdoll Lab“ öffnen und loslegen. Am besten im Querformat.</p></div>
+    </div>
+    <p class="note rv" data-i="iN">Tipp: Das Spiel läuft auch direkt im Browser, ganz ohne Installation – und aktualisiert sich dann selbst.</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="fin rv">
+      <h2 class="h2"><span data-i="dH">Bereit?</span> <em data-i="dH2">Jetzt laden</em></h2>
+      <p class="sub" style="margin:0 auto" data-i="dS">Kostenlos für Android. Empfohlen ab 18 Jahren.</p>
+      <a class="btn p pulse" id="dl" href="RagdollLab.apk" download="RagdollLab.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-i="dBtn">RagdollLab.apk herunterladen</span></a>
+      <p class="miss" id="miss" data-i="miss">Die APK-Datei liegt noch nicht hier. Bitte später noch einmal vorbeischauen.</p>
+      <p style="margin-top:18px"><a href="./" style="color:var(--acc);font-weight:700" data-i="web">Lieber sofort im Browser spielen →</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Ragdoll Labor · Idee: Olli · Code gemeinsam mit Claude (Anthropic) · <span data-i="foot">Gewalt und Blut werden an einer fiktiven Testpuppe dargestellt.</span></div>
+</footer>
+
+<div class="lb" id="lb"><img id="lbi" alt=""></div>
+
+<script>
+(()=>{
+'use strict';
+const T={
+ de:{dl:'Download',kick:'Physik-Sandkasten',lead:'Eine Puppe mit eigenem Motor-Gehirn: Schubs sie, schieß auf sie, schneide sie – oder lass sie einfach fallen. Echte Physik, echtes Chaos, kein Level-Zwang.',dlAnd:'Für Android herunterladen',trailerBtn:'▶ Trailer ansehen',badgeAge:'Empfohlen ab 18',badgeFree:'Kostenlos',
+  trH:'Der',trH2:'Trailer',trS:'Alles echte Spielszenen – so sieht Ragdoll Labor aus, wenn es läuft.',fH:'Was',fH2:'alles drin steckt',fS:'Ein Sandkasten ohne Ziel – du entscheidest, was passiert.',
+  s1:'Karten & Welten',s2:'Körperteile mit eigener Physik',s3:'Türchen im Adventskalender',s4:'Sprachen',gH:'Echte',gH2:'Screenshots',gS:'Direkt aus dem Spiel aufgenommen – nichts nachgemalt.',
+  aH:'Empfohlen ab 18 Jahren',aP:'Ragdoll Labor zeigt Gewalt und Blut – ausschließlich an einer fiktiven Testpuppe, nie an echten Personen. Gesundheitshinweise stehen in den Einstellungen des Spiels.',
+  a1:'Gewalt und Blut an einer Puppe (Sandkasten-Simulation)',a2:'Keine Handlung, keine echten Personen',a3:'Münzen (KP) verdient man im Spiel – dafür muss kein echtes Geld ausgegeben werden',aN:'Das ist unsere eigene Altersempfehlung, keine offizielle USK-/PEGI-Einstufung.',
+  iH:'So',iH2:'installierst du es',iS:'Die App kommt als APK-Datei direkt von hier, nicht aus dem Play Store. Das dauert eine Minute.',
+  i1h:'Herunterladen',i1p:'Unten auf „Download“ tippen. Die Datei RagdollLab.apk landet in deinen Downloads.',i2h:'Datei öffnen',i2p:'Die Datei antippen. Android fragt, ob dein Browser Apps installieren darf – „Zulassen“ wählen.',
+  i3h:'Installieren',i3p:'Auf „Installieren“ tippen. Falls Play Protect warnt: „Trotzdem installieren“ (die App ist nicht im Store).',i4h:'Spielen',i4p:'„Ragdoll Lab“ öffnen und loslegen. Am besten im Querformat.',
+  iN:'Tipp: Das Spiel läuft auch direkt im Browser, ganz ohne Installation – und aktualisiert sich dann selbst.',dH:'Bereit?',dH2:'Jetzt laden',dS:'Kostenlos für Android. Empfohlen ab 18 Jahren.',dBtn:'RagdollLab.apk herunterladen',
+  miss:'Die APK-Datei liegt noch nicht hier. Bitte später noch einmal vorbeischauen.',web:'Lieber sofort im Browser spielen →',foot:'Gewalt und Blut werden an einer fiktiven Testpuppe dargestellt.',
+  F:[['🧠','Motor-Gehirn','Die Puppe balanciert, taumelt, fängt sich, greift nach Kanten und versucht aufzustehen – kein Skript, echte Physik.'],['🩸','Blut & Wunden','Wunden bluten, Blut tropft, rinnt und bleibt liegen – auf dem Boden, auf Plattformen und an Wänden.'],['🔫','Waffen & Werkzeuge','Pistole, Gewehr, Schrotflinte, Granate, Axt, Katana und mehr. Dazu Zeitlupe, Schwerkraft und Kugel-Kamera.'],['🚑','Einsatzkräfte','Rettungsdienst, Polizei und SWAT rücken an – mit eigenen Fahrzeugen und Besatzung.'],['🗺️','Viele Welten','Dächer, Brücken, Catwalks, Gerüste, Krankenhaus, Schnee-Arena und mehr. Eigene Karten lassen sich bauen.'],['🩻','Röntgen & Medizin','Schau in den Körper: Knochen, Organe, Brüche – und behandle die Puppe im OP.'],['🛍️','Shop & Outfits','Verdiene KP, kauf Kostüme, Hüte, Waffen und neue Welten.'],['🎄','Adventskalender','Zur Weihnachtszeit jeden Tag ein Türchen: Münzen, Outfits, Auren und Booster.']]},
+ en:{dl:'Download',kick:'Physics sandbox',lead:'A dummy with its own motor brain: push it, shoot it, cut it – or simply let it fall. Real physics, real chaos, no levels forced on you.',dlAnd:'Download for Android',trailerBtn:'▶ Watch trailer',badgeAge:'Recommended 18+',badgeFree:'Free',
+  trH:'The',trH2:'trailer',trS:'All real gameplay – this is what Ragdoll Lab looks like in action.',fH:'What’s',fH2:'inside',fS:'A sandbox without a goal – you decide what happens.',
+  s1:'Maps & worlds',s2:'Body parts with their own physics',s3:'Doors in the Advent calendar',s4:'Languages',gH:'Real',gH2:'screenshots',gS:'Captured straight from the game – nothing painted in.',
+  aH:'Recommended for ages 18+',aP:'Ragdoll Lab shows violence and blood – only on a fictional test dummy, never on real people. Health notices are in the game settings.',
+  a1:'Violence and blood on a dummy (sandbox simulation)',a2:'No story, no real people',a3:'Coins (KP) are earned in the game – no real money has to be spent',aN:'This is our own age recommendation, not an official USK/PEGI rating.',
+  iH:'How to',iH2:'install it',iS:'The app comes as an APK file straight from here, not from the Play Store. It takes a minute.',
+  i1h:'Download',i1p:'Tap “Download” below. RagdollLab.apk lands in your downloads.',i2h:'Open the file',i2p:'Tap the file. Android asks whether your browser may install apps – choose “Allow”.',
+  i3h:'Install',i3p:'Tap “Install”. If Play Protect warns you: “Install anyway” (the app is not in the store).',i4h:'Play',i4p:'Open “Ragdoll Lab” and go. Landscape works best.',
+  iN:'Tip: the game also runs right in your browser with no installation – and updates itself.',dH:'Ready?',dH2:'Get it now',dS:'Free for Android. Recommended for ages 18+.',dBtn:'Download RagdollLab.apk',
+  miss:'The APK file is not here yet. Please check back later.',web:'Rather play in the browser right now →',foot:'Violence and blood are depicted on a fictional test dummy.',
+  F:[['🧠','Motor brain','The dummy balances, stumbles, catches itself, grabs edges and tries to get up – no scripts, real physics.'],['🩸','Blood & wounds','Wounds bleed, blood drips, runs and stays – on the floor, on platforms and on walls.'],['🔫','Weapons & tools','Pistol, rifle, shotgun, grenade, axe, katana and more. Plus slow motion, gravity and bullet cam.'],['🚑','Emergency services','Paramedics, police and SWAT arrive – with their own vehicles and crews.'],['🗺️','Many worlds','Rooftops, bridges, catwalks, scaffolds, a hospital, a snow arena and more. You can build your own maps.'],['🩻','X-ray & medicine','Look inside: bones, organs, fractures – and treat the dummy in the OR.'],['🛍️','Shop & outfits','Earn KP, buy costumes, hats, weapons and new worlds.'],['🎄','Advent calendar','In the festive season, a new door every day: coins, outfits, auras and boosters.']]}
+};
+let lang=(navigator.language||'de').toLowerCase().startsWith('de')?'de':'en';
+try{const s=localStorage.getItem('rl_site_lang'); if(s) lang=s;}catch(e){}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function setLang(l){
+  lang=l; try{localStorage.setItem('rl_site_lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  $$('[data-i]').forEach(e=>{const t=T[l][e.dataset.i]; if(t!=null) e.textContent=t;});
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  $('#feat').innerHTML=T[l].F.map((f,i)=>'<div class="fc rv in" style="--d:'+(i*.05)+'s"><i>'+f[0]+'</i><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>').join('');
+  $$('.fc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+const SH=['s1','s2','s3','s4','s5','s6','s7','s8'];
+$('#gal').innerHTML=SH.map((n,i)=>'<button data-s="media/'+n+'.jpg" class="rv" style="--d:'+(i*.06)+'s"><img loading="lazy" src="media/'+n+'.jpg" alt="Screenshot '+(i+1)+'"></button>').join('');
+$('#slides').innerHTML=SH.slice(0,5).map((n,i)=>'<img src="media/'+n+'.jpg" alt=""'+(i?'':' class="on"')+'>').join('');
+{let k=0;const im=$$('#slides img');setInterval(()=>{im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on')},3600)}
+$$('.gal button').forEach(b=>b.onclick=()=>{$('#lbi').src=b.dataset.s;$('#lb').classList.add('on')});
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+
+$('#vp').onclick=()=>{$('#vid').classList.add('go');const v=$('#v');v.muted=false;v.play().catch(()=>{});};
+$('#v').addEventListener('play',()=>$('#vid').classList.add('go'));
+
+const io=new IntersectionObserver(es=>{for(const e of es) if(e.isIntersecting){e.target.classList.add('in'); const n=e.target.querySelector('[data-n]'); if(n&&!n.dataset.d){n.dataset.d=1;const to=+n.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)} io.unobserve(e.target);}},{threshold:.15});
+function watch(){$$('.rv:not(.in)').forEach(e=>io.observe(e));}
+setLang(lang); watch();
+
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#bar').style.transform=(y>ly&&y>240)?'translateY(-100%)':'none';ly=y},{passive:true});
+
+{const c=$('#fx'),x=c.getContext('2d');let W,H,P=[];
+ const rs=()=>{W=c.width=c.clientWidth;H=c.height=c.clientHeight};rs();addEventListener('resize',rs);
+ const mk=()=>({x:Math.random()*W,y:H+10,v:20+Math.random()*50,r:1+Math.random()*2.4,a:.2+Math.random()*.6,w:Math.random()*6.3,h:Math.random()<.35?0:1});
+ for(let i=0;i<46;i++){const p=mk();p.y=Math.random()*H;P.push(p)}
+ let last=performance.now();(function f(t){requestAnimationFrame(f);const dt=Math.min(.05,(t-last)/1000);last=t;x.clearRect(0,0,W,H);
+  for(const p of P){p.y-=p.v*dt;p.x+=Math.sin(t/1200+p.w)*14*dt;if(p.y<-10){Object.assign(p,mk())}
+   x.globalAlpha=p.a*Math.min(1,p.y/120);x.fillStyle=p.h?'#ffc928':'#ff4d5e';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}})(last)}
+
+try{fetch('RagdollLab.apk',{method:'HEAD'}).then(r=>{if(!r.ok)$('#miss').style.display='block'}).catch(()=>{})}catch(e){}
+})();
+</script>
+</body>
+</html>
